@@ -1,0 +1,7 @@
+services:
+  setup-page:
+    build: .
+    container_name: setup-page
+    ports:
+      - "8080:80"
+    restart: unless-stopped
