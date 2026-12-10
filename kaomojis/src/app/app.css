@@ -32,3 +32,22 @@ h1 {
   gap: 20px;
   padding: 20px;
 }
+
+button {
+  font-family: Courier, sans-serif;
+  font-weight: 600;
+}
+
+:host {
+  display: block;
+  position: relative;
+  min-height: 100vh;
+}
+
+.background-flower {
+  position: absolute;
+  top: 0;
+  right: 2%;
+  width: 150px;
+  z-index: -1;
+}
