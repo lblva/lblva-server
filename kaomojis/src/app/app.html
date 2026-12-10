@@ -1,0 +1,7 @@
+<h1>My Card Collection</h1>
+
+<div class="card-container">
+  @for (card of cards; track $index) {
+    <app-card [title]="card.title" [content]="card.content"> </app-card>
+  }
+</div>
