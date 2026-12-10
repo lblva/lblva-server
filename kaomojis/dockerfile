@@ -1,0 +1,20 @@
+# Stage 1: Build the Angular application
+FROM node:24-alpine
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm i
+
+COPY . .
+
+RUN npm run build
+
+
+# Stage 2: Serve the finished application
+FROM nginx:alpine
+
+COPY --from=build /app/dist/card-gallery/browser /usr/share/nginx/html
+
+EXPOSE 80

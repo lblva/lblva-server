@@ -1,0 +1,7 @@
+services:
+  kaomojis:
+    build: .
+    container_name: kaomojis
+    ports:
+      - '4200:80'
+    restart: unless-stopped
