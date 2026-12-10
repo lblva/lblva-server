@@ -2,5 +2,7 @@
   <h2>{{ title() }}</h2>
   <p>{{ content() }}</p>
 
-  <button (click)="copyContent()">Copy</button>
+  <button (click)="copyContent()">
+    {{ copied() ? 'Copied!' : 'Copy' }}
+  </button>
 </div>

@@ -11,13 +11,16 @@
 h2 {
   margin: 0;
   text-transform: capitalize;
+  font-size: 1.3rem;
 }
 
 p {
   color: #555;
   line-height: 1.5;
+  font-family:
+    Segoe UI Symbol,
+    sans-serif;
 }
-
 button {
   padding: 10px;
   border: none;

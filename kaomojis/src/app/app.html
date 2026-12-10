@@ -1,7 +1,15 @@
-<h1>My Card Collection</h1>
+<h1>Kaomojis</h1>
+
+<div class="filters">
+  <button (click)="selectCategory('All')">All</button>
+  <button (click)="selectCategory('Happy')">Happy</button>
+  <button (click)="selectCategory('Cute')">Cute</button>
+  <button (click)="selectCategory('Angry')">Angry</button>
+  <button (click)="selectCategory('Sad')">Sad</button>
+</div>
 
 <div class="card-container">
-  @for (card of cards; track $index) {
+  @for (card of filteredCards(); track $index) {
     <app-card [title]="card.title" [content]="card.content"> </app-card>
   }
 </div>

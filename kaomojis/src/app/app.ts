@@ -1,5 +1,5 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component, signal, computed } from '@angular/core';
+import cardsData from './data/cards.json';
 import { Card } from './components/card/card';
 
 @Component({
@@ -11,38 +11,21 @@ import { Card } from './components/card/card';
 export class App {
   protected readonly title = signal('eerste-app');
 
-  cards = [
-    {
-      title: 'Happy',
-      content: 'You make me smile every single day!',
-    },
-    {
-      title: 'Sad',
-      content: 'Sometimes it is okay not to be okay.',
-    },
-    {
-      title: 'Angry',
-      content: 'I need some time to calm down.',
-    },
-    {
-      title: 'Cute',
-      content: 'You are the cutest person ever!',
-    },
-    {
-      title: 'Happy',
-      content: 'Today is going to be a wonderful day!',
-    },
-    {
-      title: 'Cute',
-      content: 'Sending you a virtual hug!',
-    },
-    {
-      title: 'Sad',
-      content: 'Tomorrow is a new beginning.',
-    },
-    {
-      title: 'Angry',
-      content: 'I need a little space right now.',
-    },
-  ];
+  cards = cardsData;
+
+  selectedCategory = signal('All');
+
+  filteredCards = computed(() => {
+    const category = this.selectedCategory();
+
+    if (category === 'All') {
+      return this.cards;
+    }
+
+    return this.cards.filter((card) => card.title === category);
+  });
+
+  selectCategory(category: string) {
+    this.selectedCategory.set(category);
+  }
 }

@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, signal } from '@angular/core';
 
 @Component({
   imports: [],
@@ -10,7 +10,15 @@ export class Card {
   title = input<string>('');
   content = input<string>('');
 
-  copyContent() {
-    navigator.clipboard.writeText(this.content());
+  copied = signal(false);
+
+  async copyContent() {
+    await navigator.clipboard.writeText(this.content());
+
+    this.copied.set(true);
+
+    setTimeout(() => {
+      this.copied.set(false);
+    }, 1000);
   }
 }
