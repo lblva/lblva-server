@@ -19,4 +19,4 @@ jobs:
       - name: Rebuild and restart containers
         run: |
           cd /home/lola/lblva-server/setup-page
-          sudo docker compose up -d --build
+          docker compose up -d --build
