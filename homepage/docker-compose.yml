@@ -1,0 +1,7 @@
+services:
+  homepage:
+    build: .
+    container_name: homepage
+    restart: unless-stopped
+    ports:
+      - "8081:80"
