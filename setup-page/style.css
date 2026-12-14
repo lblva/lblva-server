@@ -13,7 +13,7 @@ ul{
 }
 
 li{
-    background-color: rgb(235, 82, 82);
+    background-color: rgb(242, 242, 242);
     margin-bottom: 0px;
     padding: 1rem 3rem 1rem 1rem;
     border-radius: .5rem;
@@ -27,6 +27,5 @@ h3{
 
 p{
     margin-top: .5rem;
-    /* font-size: 18px; */
-    font-size: 3rem;
+    font-size: 18px;
 }

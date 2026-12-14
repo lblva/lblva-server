@@ -129,10 +129,24 @@
 
         <li>
           <h2>Deployment</h2>
-          <p>tes test test</p>
+          <p>Voor het hosten van mijn services maak ik gebruik van een oude ThinkPad-laptop waarop Ubuntu Server geïnstalleerd is. Deze laptop doet dienst als mijn homeserver en staat los van mijn dagelijkse laptop. De verschillende applicaties en diensten worden met Docker gehost. Hiervoor maak ik gebruik van Docker Compose, waarbij iedere applicatie zijn eigen configuratiebestand (docker-compose.yml) heeft. Hierdoor kan ik de services afzonderlijk beheren, opstarten, stoppen en updaten.
+          Een service kan bijvoorbeeld opgestart worden met het commando docker compose up -d. De optie -d zorgt ervoor dat de containers op de achtergrond blijven draaien. Indien ik de applicatie of de Docker-configuratie aanpas en de applicatie wil updaten, kan ik eerst de nieuwste wijzigingen uit de GitHub-repository ophalen met git pull en vervolgens de containers opnieuw opbouwen met docker compose up -d --build.</p>
           <h3>Publieke bereikbaarheid</h3>
-          <p>tes test test</p>
-          <h3>Publieke bereikbaarheid</h3>
+          <p>Om mijn services publiek bereikbaar te maken, maak ik gebruik van een VPS bij Hetzner. Deze VPS dient als publiek toegangspunt voor mijn thuisserver.
+          Op de VPS heb ik Pangolin geïnstalleerd. Pangolin werkt samen met Traefik, dat dienstdoet als reverse proxy. Daarnaast maakt Gerbil deel uit van de netwerkinfrastructuur van Pangolin. Op mijn thuisserver draait Newt, dat een beveiligde verbinding opzet met de VPS. Hierdoor kan de VPS verkeer doorsturen naar services die op mijn lokale server draaien, zonder dat mijn thuisnetwerk rechtstreeks publiek toegankelijk is.
+          Mijn domeinnaam wordt beheerd via Combell. De DNS-records verwijzen naar het publieke IP-adres van de Hetzner VPS. Wanneer iemand bijvoorbeeld een van mijn subdomeinen bezoekt, komt het verzoek eerst bij de VPS terecht. Pangolin en Traefik zorgen er vervolgens voor dat het verkeer via de verbinding met mijn thuisserver bij de juiste applicatie terechtkomt.
+          Voor de beveiliging van de verbindingen maak ik gebruik van HTTPS. Traefik beheert hiervoor de TLS-certificaten via Let's Encrypt. Daarnaast gebruik ik Authentik als centrale authenticatieoplossing. Hiermee kunnen gebruikers zich aanmelden voordat ze toegang krijgen tot de daarvoor beveiligde services.</p>
+          <h3>Automatische deployment via GitHub Actions</h3>
+          <p>Voor het automatiseren van mijn deployments maak ik gebruik van GitHub Actions in combinatie met een self-hosted runner. De broncode van mijn projecten wordt bijgehouden in een GitHub-repository. Wanneer ik lokaal wijzigingen aanbreng en deze naar de main-branch push, wordt automatisch een GitHub Actions-workflow gestart.
+          In plaats van een GitHub-hosted runner gebruik ik een self-hosted runner. Dit is een kleine applicatie die rechtstreeks op mijn Ubuntu-server geïnstalleerd is en als service op de achtergrond draait. Hierdoor kan GitHub opdrachten laten uitvoeren op mijn eigen server.
+          De workflow voert momenteel de volgende stappen uit:
+          De runner ontvangt de opdracht van GitHub Actions.
+          De nieuwste wijzigingen worden met git pull opgehaald uit de repository.
+          De runner navigeert naar de map van de betreffende applicatie.
+          Met docker compose up -d --build wordt de Docker-image opnieuw opgebouwd en de container bijgewerkt.
+          Dit is vooral belangrijk voor mijn webapplicaties. Het ophalen van nieuwe broncode alleen is namelijk niet voldoende: wanneer een applicatie via een Docker-image wordt aangeboden, moet de image opnieuw opgebouwd worden zodat de nieuwste code in de container terechtkomt.
+          De runner heeft hiervoor de nodige Docker-rechten gekregen, zodat hij zelfstandig Docker-commando's kan uitvoeren. De runner is bovendien als Linux-service geïnstalleerd, waardoor hij automatisch actief blijft zonder dat ik hem telkens handmatig moet starten.</p>
+        <p>Op deze manier combineer ik een lokale homeserver met een publieke VPS. De VPS zorgt voor de publieke bereikbaarheid, terwijl de applicaties zelf op mijn eigen hardware draaien. Dankzij Docker Compose kan ik de verschillende services afzonderlijk beheren en met GitHub Actions kan ik bepaalde deployments automatiseren.</p>
         </li>
 
       </ul>
