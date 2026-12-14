@@ -1,4 +1,5 @@
-# instructions
+# applications that run on lblva.be
 
-## immich
-### immich uses example.env, rename this file to .env and change what you want inside of it. 
+## To run an application, navigate to its directory in the terminal and execute docker compose up -d --build. Make sure Docker is installed before running the command.
+
+### Immich has an example.env file containing the required environment variables and configuration options. To configure the service, copy example.env to .env and adjust the values where necessary. Replace the default database password with a strong, randomly generated password in the local .env file.
