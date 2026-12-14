@@ -1,0 +1,17 @@
+name: automatic git pull
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+      - name: Pull latest changes
+        run: git -C /home/lola/lblva-server pull --ff-only origin main
