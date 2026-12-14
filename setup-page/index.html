@@ -11,47 +11,120 @@
     <script type="module" src="/src/oef1.ts"></script>
 
     <div class="container">
-      <h1>Setup: de gebruikte diensten</h1>
+      <h1>Documentatie: setup homeserver </h1>
 
       <ul>
+        <li style="background-color: #ffe6ee;">
+          <h2>Algemene informatie</h2>
+        <p>Mijn homelab draait op een laptop die via een ethernetkabel verbonden is met mijn thuisrouter. Op deze laptop draait Ubuntu Server, waarop verschillende Docker-containers worden gehost. Deze containers bevatten de applicaties en diensten die publiek toegankelijk zijn via het internet. </p>
+        <p>Om te vermijden dat ik poorten op mijn thuisrouter moet openzetten, maak ik gebruik van een VPS van Hetzner. Deze VPS maakt via een beveiligde tunnel verbinding met mijn homeserver. De reverse proxy wordt verzorgd door Pangolin, dat op de VPS draait en het inkomende internetverkeer doorstuurt naar de juiste diensten op mijn homeserver. </p>
+        <p>Mijn domeinnaam lblva.be is geregistreerd bij Combell. De verschillende diensten zijn bereikbaar via hun eigen subdomein. </p>
+        <p>Om mijn server op afstand te kunnen beheren, gebruik ik Tailscale.</p>
+        <p>Voor de authenticatie van gebruikers maak ik gebruik van Authentik. Gebruikers moeten zich aanmelden voordat ze toegang krijgen tot de afgeschermde diensten. </p>
+        <p>Tot slot gebruik ik Restic om dagelijks om 03:00 UTC automatisch back-ups te maken van belangrijke bestanden en databasedumps. Deze back-ups worden versleuteld en gecomprimeerd opgeslagen op een externe harde schijf die aangesloten is op de homeserver.</p>
+        </li>
+
+
+
+        <li>
+          <h2>Tailscale</h2>
+          <h3>Algemene doel</h3>
+          <p>Tailscale is een dienst waarmee je verschillende apparaten veilig met elkaar kunt verbinden via een privé-netwerk. Hierdoor kunnen de aangesloten apparaten onderling communiceren, ook wanneer ze zich op verschillende locaties bevinden.</p>
+          <h3>Motivatie</h3>
+          <p>Ik gebruik Tailscale om mijn homeserver op afstand te kunnen beheren. Zo kan ik bijvoorbeeld vanuit school via SSH verbinding maken met mijn server, zonder dat ik daarvoor poorten op mijn thuisrouter moet openzetten.</p>
+          <h3>Technise opmerking</h3>
+          <p>Ik heb mijn homeserver, mijn dagelijkse laptop en mijn smartphone verbonden met hetzelfde Tailscale-netwerk. Elk apparaat krijgt hierdoor een eigen Tailscale-IP-adres. Via deze IP-adressen kunnen de apparaten elkaar veilig bereiken.
+          Tailscale wordt in mijn configuratie uitsluitend gebruikt voor het privébeheer van mijn homeserver. Voor de publieke toegang tot mijn gehoste diensten maak ik gebruik van Pangolin.
+          </p>
+        </li>
+
         <li>
           <h2>Hetzner</h2>
           <h3>Algemene doel</h3>
-          <p>Server publiek stellen met een zelf gekozen domeinnaam.</p>
+          <p>Hetzner is een hostingprovider die onder andere Virtual Private Servers (VPS'en) aanbiedt. Een VPS is een virtuele server die draait op een fysieke server in een datacenter. De verschillende VPS'en op dezelfde fysieke machine zijn van elkaar geïsoleerd en krijgen toegewezen resources, zoals CPU-capaciteit, RAM en opslag.
+          Je kunt een VPS huren en deze naar eigen wens configureren en beheren.
+          </p>
           <h3>Motivatie</h3>
-          <p>Ik heb voor dit vps gekozen omdat het door zowel de leraar als AI werd aangeraden.</p>
+          <p>Ik heb ervoor gekozen om met een VPS te werken zodat ik mijn homeserver publiek toegankelijk kan maken zonder poorten op mijn thuisrouter open te zetten. De VPS vormt het publieke toegangspunt tot mijn homelab en maakt het mogelijk om mijn eigen domeinnaam en bijbehorende subdomeinen te gebruiken.</p>
           <h3>Technise opmerking</h3>
-          <p>Ik heb het op dezelde manier geconfigureerd zoals meneer in de les had gedaan. Ik heb wel geen "idk welke naam weer" .yml gedaan bcs....</p>
+          <p>Ik heb een VPS gehuurd bij Hetzner en daarop Pangolin geïnstalleerd. Pangolin maakt gebruik van Traefik als reverse proxy om inkomend internetverkeer naar de juiste diensten op mijn homeserver door te sturen.
+          Mijn domeinnaam lblva.be is via DNS gekoppeld aan het publieke IP-adres van de VPS. Ook de verschillende subdomeinen verwijzen naar dit IP-adres.
+          De verbinding tussen mijn VPS en homeserver verloopt via een beveiligde tunnel met behulp van Gerbil en Newt. Hierdoor hoeft mijn thuisnetwerk geen inkomende poorten open te stellen.
+          Op deze manier dient de VPS als publiek toegangspunt, terwijl de applicaties zelf op mijn eigen homeserver blijven draaien.
+          </p>
         </li>
 
         <li>
-          <h2>Combell?</h2>
+          <h2>Docker</h2>
           <h3>Algemene doel</h3>
-          <p>domein naam</p>
+          <p>Docker is een platform waarmee je applicaties kunt uitvoeren in containers. Een container bevat de applicatie en de nodige afhankelijkheden om deze te kunnen uitvoeren. Hierdoor werkt een applicatie op een consistente manier, ongeacht de omgeving waarin ze wordt gestart.
+          Met Docker kun je applicaties eenvoudig installeren, starten, stoppen en beheren zonder dat je alle benodigde onderdelen rechtstreeks op je server moet installeren.
+          </p>
           <h3>Motivatie</h3>
-          <p>...</p>
+          <p>Ik gebruik Docker omdat het deel uitmaakt van dit vak, maar ook omdat het heel handig is om meerdere applicaties op een overzichtelijke manier te draaien. Docker maakt het bovendien eenvoudig om applicaties van het internet te installeren.</p>
           <h3>Technise opmerking</h3>
-          <p>...</p>
+          <p>Op mijn homeserver draait Docker Engine, waarmee ik de verschillende containers beheer. Voor de meeste applicaties maak ik gebruik van Docker Compose. Ik vind het heel handig om op deze manier configuraties te bekijken en waar nodig aan te passen.
+          Elke dienst draait in een eigen container of bestaat uit meerdere containers. Zo bestaat mijn Authentik-installatie bijvoorbeeld uit een servercontainer, een workercontainer en een PostgreSQL-databasecontainer.
+          Voor persistente gegevens maak ik gebruik van volumes of bind mounts. Hierdoor blijven belangrijke gegevens bewaard wanneer een container wordt verwijderd of opnieuw aangemaakt.
+          De containers draaien op mijn Ubuntu Server en zijn met elkaar verbonden waar dat nodig is.
+          </p>
         </li>
 
-         <li>
-          <h2>Tailscale</h2>
-          <h3>Algemene doel</h3>
-          <p>...</p>
-          <h3>Motivatie</h3>
-          <p>...</p>
-          <h3>Technise opmerking</h3>
-          <p>...</p>
-        </li>
+         
 
          <li>
-          <h2>Traefic</h2>
+          <h2>Pangolin</h2>
           <h3>Algemene doel</h3>
-          <p>...</p>
+          <p>Pangolin is een open-sourceplatform waarmee je veilig toegang kunt geven tot applicaties en diensten die op een eigen server draaien. Het combineert de functionaliteit van een reverse proxy met beveiligde tunnels, waardoor je diensten publiek toegankelijk kunt maken zonder inkomende poorten op je thuisrouter open te zetten.
+          Via de webinterface kun je onder andere websites en andere diensten toevoegen, domeinnamen koppelen en toegangsrechten instellen. Pangolin maakt het ook mogelijk om gebruikersauthenticatie en rolgebaseerde toegangscontrole te gebruiken.
+          </p>
           <h3>Motivatie</h3>
-          <p>...</p>
+          <p>Ik heb voor Pangolin gekozen omdat de leerkracht het had aangeraden. Het leek mij een handige oplossing om mijn zelfgehoste applicaties publiek toegankelijk te maken.
+          In plaats van zelf een reverse proxy volledig te configureren, kan ik via de overzichtelijke webinterface van Pangolin mijn verschillende diensten beheren en instellen. Zo kan ik eenvoudig subdomeinen koppelen aan mijn applicaties en ervoor zorgen dat ze via HTTPS bereikbaar zijn.
+          </p>
           <h3>Technise opmerking</h3>
-          <p>...</p>
+          <p>Ik heb Pangolin geïnstalleerd op mijn Hetzner VPS. Pangolin maakt gebruik van Traefik als reverse proxy. Traefik verwerkt het inkomende internetverkeer en stuurt bezoekers door naar de juiste applicatie.
+          Omdat mijn applicaties op mijn eigen homeserver draaien, maak ik gebruik van Newt en Gerbil om een beveiligde tunnel tussen mijn homeserver en de VPS op te zetten. Newt draait op mijn homeserver en maakt verbinding met Pangolin. Hierdoor kan Pangolin mijn lokale diensten bereiken zonder dat ik poorten op mijn thuisrouter moet openzetten.
+          Mijn domeinnaam en de bijbehorende subdomeinen verwijzen via DNS naar het publieke IP-adres van de VPS. Pangolin en Traefik zorgen vervolgens voor de HTTPS-verbinding en het doorsturen van het verkeer naar de juiste diensten.
+          Voor de authenticatie maak ik gebruik van Authentik als externe identity provider. Pangolin controleert via deze koppeling of aangemelde gebruikers toegang hebben tot de afgeschermde diensten. Hiervoor maak ik gebruik van Single Sign-On (SSO).
+          </p>
+        </li>
+
+        <li>
+          <h2>Authentik</h2>
+          <h3>Algemene doel</h3>
+          <p>Authentik is een open-source identity provider (IdP) waarmee je gebruikersauthenticatie en toegangsbeheer kunt organiseren. Het biedt een centraal aanmeldsysteem waarmee gebruikers zich kunnen aanmelden met bijvoorbeeld een eigen gebruikersnaam en wachtwoord, maar ook via externe identity providers zoals Google.
+          Authentik ondersteunt ook Single Sign-On (SSO). Hiermee kunnen gebruikers zich één keer aanmelden en vervolgens toegang krijgen tot meerdere gekoppelde applicaties zonder zich telkens opnieuw te moeten aanmelden.
+          </p>
+          <h3>Motivatie</h3>
+          <p>Ik heb voor Authentik gekozen omdat het een bekende open-sourceoplossing is die veel mogelijkheden biedt op het vlak van gebruikersauthenticatie en toegangsbeheer.
+          Daarnaast wilde ik graag één centraal aanmeldsysteem voor mijn verschillende diensten, zodat gebruikers niet voor elke applicatie afzonderlijk een account nodig hebben. Authentik leek mij hiervoor een geschikte oplossing en kon bovendien eenvoudig gekoppeld worden aan Pangolin.
+          </p>
+          <h3>Technise opmerking</h3>
+          <p>Authentik draait op mijn homeserver in Docker en bestaat uit verschillende containers, waaronder de server, worker en PostgreSQL-database.
+          Ik gebruik Authentik als centrale identity provider voor Pangolin. Gebruikers kunnen via de Authentik-website zelf een account aanmaken en zich aanmelden met een gebruikersnaam en wachtwoord.
+          Authentik is via een OIDC-koppeling (OpenID Connect) verbonden met Pangolin. Wanneer een gebruiker zich aanmeldt via Authentik, worden de gebruikersgegevens doorgegeven aan Pangolin. Pangolin maakt vervolgens automatisch een gebruikersaccount aan en gebruikt dit account om de toegangsrechten tot de verschillende diensten te beheren.
+          Gebruikers en hun aanmeldgegevens beheer ik via de Authentik-webinterface. In Pangolin kan ik de aangemaakte gebruikers bekijken en hun toegangsrechten beheren.
+          </p>
+        </li>
+
+        <li>
+          <h2>Restic</h2>
+          <h3>Algemene doel</h3>
+          <p>Restic is een gratis en open-source back-upprogramma waarmee je op een veilige en efficiënte manier back-ups kunt maken van bestanden en mappen. Het ondersteunt verschillende opslaglocaties, waaronder lokale opslag en externe opslag.
+          Restic versleutelt de back-ups en maakt gebruik van deduplicatie. Hierdoor worden identieke gegevens niet telkens opnieuw opgeslagen, wat opslagruimte bespaart.
+          </p>
+          <h3>Motivatie</h3>
+          <p>Ik heb voor Restic gekozen omdat het mij een relatief eenvoudige tool leek die alle functionaliteiten biedt die ik nodig heb voor mijn back-upstrategie.
+          Ik wilde een oplossing waarmee ik automatisch back-ups kon maken van de belangrijkste bestanden en databasedumps van mijn homeserver. Daarnaast vind ik het belangrijk dat deze back-ups versleuteld worden opgeslagen, zodat mijn gegevens beschermd blijven.
+          </p>
+          <h3>Technise opmerking</h3>
+          <p>Ik gebruik Restic om dagelijks automatisch back-ups te maken van belangrijke bestanden en databasedumps op mijn homeserver. Hiervoor gebruik ik een externe USB-stick die op mijn homeserver is aangesloten.
+          De back-ups worden versleuteld en gecomprimeerd opgeslagen in een Restic-repository op de USB-stick. Restic maakt daarnaast gebruik van deduplicatie, waardoor enkel nieuwe of gewijzigde gegevens opnieuw worden opgeslagen. Dit bespaart opslagruimte en maakt opeenvolgende back-ups efficiënter.
+          Het back-upproces wordt automatisch uitgevoerd via een Bash-script dat ik met behulp van een systemd-timer dagelijks om 03:00 UTC laat starten.
+          Ik heb ook een retentiebeleid ingesteld waarbij Restic de back-ups van de laatste vier dagen bewaart. Oudere back-ups worden automatisch verwijderd om opslagruimte vrij te maken.
+          Om te controleren of mijn back-ups bruikbaar zijn, heb ik ook een hersteltest uitgevoerd. Hierbij heb ik bestanden en een Authentik-databasedump teruggezet en de database succesvol geïmporteerd in een tijdelijke PostgreSQL-container.
+          </p>
         </li>
 
       </ul>
