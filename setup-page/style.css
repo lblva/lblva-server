@@ -29,3 +29,10 @@ p{
     margin-top: .5rem;
     font-size: 18px;
 }
+
+img{
+    width: 45rem;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 2rem;
+}
