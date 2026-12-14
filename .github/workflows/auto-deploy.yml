@@ -15,3 +15,6 @@ jobs:
     steps:
       - name: Pull latest changes
         run: git -C /home/lola/lblva-server pull --ff-only origin main
+
+      - name: Rebuild and restart containers
+        run: cd /home/lola/lblva-server/setup-page docker compose up -d --build
